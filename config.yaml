@@ -8,3 +8,6 @@ targets:
   hc_capture_at_k:
     overall: 0.35
   beat_v0_by: 0.10
+
+model_name: cve-triage
+model_alias: production
