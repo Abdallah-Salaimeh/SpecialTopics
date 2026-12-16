@@ -1,5 +1,6 @@
 
 import argparse
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -356,7 +357,10 @@ def run_pipeline(
             "Test dataset has no severity labels."
         )
 
-    tracking_uri = "sqlite:///mlflow.db"
+    tracking_uri = os.environ.get(
+        "MLFLOW_TRACKING_URI",
+        "sqlite:///mlflow.db",
+    )
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment("CVE Triage Assistant")
 
@@ -432,7 +436,10 @@ def run_pipeline(
         mlflow.sklearn.log_model(
             sk_model=final_model,
             name="model",
-            registered_model_name="cve-triage",
+            registered_model_name=pipeline_config.get(
+                "model_name",
+                "cve-triage",
+            ),
             skops_trusted_types=["numpy.dtype"],
         )
 

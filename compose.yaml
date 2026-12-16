@@ -33,6 +33,7 @@ services:
         --artifacts-destination /mlflow/artifacts
         --host 0.0.0.0
         --port 5000
+        --allowed-hosts "mlflow:5000,localhost:*,127.0.0.1:*"
     ports:
       - "5001:5000"
     volumes:
@@ -71,7 +72,9 @@ services:
       - "8000:8000"
     volumes:
       - ./data:/app/data:ro
+      - ./replay_days:/app/replay_days:ro
       - ./reports:/app/reports
+      - ./docs:/app/docs
     healthcheck:
       test:
         [
