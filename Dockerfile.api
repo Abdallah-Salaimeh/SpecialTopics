@@ -1,0 +1,15 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+
+RUN python -m pip install --no-cache-dir .
+
+COPY config.yaml features.yaml ./
+
+CMD ["sh", "-c", "python -m specialtopics.db_init && uvicorn specialtopics.served_app:app --host 0.0.0.0 --port 8000"]
