@@ -21,7 +21,7 @@ from .ranking import (
 
 
 LOGGER = logging.getLogger(__name__)
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path.cwd()
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
 FEATURES_PATH = PROJECT_ROOT / "features.yaml"
 CVE_ID_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$", re.IGNORECASE)
